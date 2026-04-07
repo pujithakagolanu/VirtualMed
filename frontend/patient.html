@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Patient Dashboard - VirtualMed</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="fade-in">
+    <div class="container">
+        <header class="header">
+            <h1 style="color: var(--primary);">Patient Dashboard</h1>
+            <button onclick="logout()" class="logout-btn">Log Out</button>
+        </header>
+
+        <div class="grid">
+            <!-- Booking Section -->
+            <section class="card glass">
+                <h2>📅 Book Professional Help</h2>
+                <form id="bookingForm" style="margin-top: 24px;">
+                    <div class="form-group">
+                        <label>Select Specialist</label>
+                        <select id="doctorSelect" class="form-control" required>
+                            <option value="">Choose a doctor...</option>
+                            <!-- Doctors injected from backend -->
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>Appointment Date</label>
+                        <input type="date" id="aptDate" class="form-control" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>Scheduled Time</label>
+                        <input type="time" id="aptTime" class="form-control" id="aptTime" required>
+                    </div>
+                    
+                    <button type="submit" class="btn-primary">Confirm Appointment</button>
+                </form>
+            </section>
+
+            <!-- Appointments List Section -->
+            <section class="card glass">
+                <h2>📂 My Appointments</h2>
+                <div id="patientAptList" style="margin-top: 24px;">
+                    <!-- Appointments injected from backend -->
+                    <p class="text-muted">Loading your schedule...</p>
+                </div>
+            </section>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

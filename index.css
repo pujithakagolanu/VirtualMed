@@ -1,0 +1,305 @@
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap');
+
+:root {
+  --primary: #0ea5e9;
+  --secondary: #6366f1;
+  --bg-dark: #0f172a;
+  --card-bg: rgba(255, 255, 255, 0.03);
+  --border: rgba(255, 255, 255, 0.08);
+  --text-main: #f8fafc;
+  --text-muted: #94a3b8;
+  --success: #10b981;
+  --danger: #ef4444;
+  --primary-glow: rgba(14, 165, 233, 0.2);
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Outfit', sans-serif;
+}
+
+body {
+  background: var(--bg-dark);
+  color: var(--text-main);
+  min-height: 100vh;
+  -webkit-font-smoothing: antialiased;
+  background-image: 
+    radial-gradient(circle at 0% 0%, rgba(14, 165, 233, 0.05) 0%, transparent 40%),
+    radial-gradient(circle at 100% 100%, rgba(99, 102, 241, 0.05) 0%, transparent 40%);
+}
+
+.glass {
+  background: var(--card-bg);
+  backdrop-filter: blur(14px);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  transition: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.app-container {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 0 50px;
+}
+
+.main-content {
+  padding-top: 120px;
+  padding-bottom: 80px;
+}
+
+/* Typography Overhaul */
+h1 { font-size: 3rem; font-weight: 800; letter-spacing: -0.02em; margin-bottom: 0.8rem; }
+h2 { font-size: 1.8rem; font-weight: 700; color: var(--text-main); }
+h3 { font-size: 1.2rem; font-weight: 600; }
+p { font-size: 1.05rem; color: var(--text-muted); line-height: 1.7; }
+
+/* Global Scrollers */
+.slider-container, .appointments-grid, .records-list, .prescriptions-list {
+  display: flex;
+  overflow-x: auto;
+  gap: 15px;
+  padding: 10px 0;
+  scrollbar-width: none;
+}
+.slider-container::-webkit-scrollbar, .appointments-grid::-webkit-scrollbar { display: none; }
+
+/* Navbar Perfected */
+.top-nav {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  height: 90px;
+  z-index: 1000;
+  background: rgba(15, 23, 42, 0.9);
+  backdrop-filter: blur(20px);
+  border-bottom: 1px solid var(--border);
+  padding: 0 50px;
+}
+
+.nav-container { height: 100%; display: flex; align-items: center; justify-content: space-between; }
+.nav-logo { display: flex; align-items: center; gap: 15px; cursor: pointer; }
+.logo-icon { font-size: 2rem; color: var(--primary); font-weight: 800; }
+.logo-text { font-weight: 800; font-size: 1.6rem; letter-spacing: -0.01em; }
+
+.nav-links { display: flex; gap: 45px; }
+.nav-links a { 
+  text-decoration: none; 
+  color: var(--text-muted); 
+  font-size: 1rem; 
+  font-weight: 600; 
+  transition: 0.3s;
+  padding: 10px 0;
+  position: relative;
+}
+.nav-links a:hover, .nav-links a.active { color: var(--primary); }
+.nav-links a.active::after {
+  content: '';
+  position: absolute; bottom: 0; left: 0; right: 0;
+  height: 2px; background: var(--primary);
+  border-radius: 2px;
+}
+
+.nav-profile { display: flex; align-items: center; gap: 15px; }
+.profile-info { text-align: right; }
+.profile-name { display: block; font-size: 0.85rem; font-weight: 700; }
+.profile-role { display: block; font-size: 0.7rem; color: var(--text-muted); text-transform: uppercase; }
+
+.profile-avatar { 
+  width: 38px; height: 38px; 
+  border-radius: 10px; 
+  background: var(--primary); 
+  color: white;
+  display: flex; align-items: center; justify-content: center;
+  font-weight: 700; cursor: pointer;
+  box-shadow: 0 5px 15px var(--primary-glow);
+}
+
+/* HIGHLIGHTED LOGOUT BUTTON */
+.btn-logout-red {
+  background: #ef4444;
+  color: white;
+  border: none;
+  padding: 10px 24px;
+  border-radius: 12px;
+  font-weight: 800;
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  cursor: pointer;
+  transition: 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  margin-left: 20px;
+  box-shadow: 0 8px 16px rgba(239, 68, 68, 0.3);
+}
+.btn-logout-red:hover {
+  transform: scale(1.05) translateY(-2px);
+  background: #f87171;
+  box-shadow: 0 12px 24px rgba(239, 68, 68, 0.4);
+}
+
+/* Schedule Icons White Highlight */
+.schedule-icon-white {
+  font-size: 1.4rem;
+  color: white;
+  filter: drop-shadow(0 0 5px rgba(255, 255, 255, 0.6));
+  vertical-align: middle;
+  margin-right: 5px;
+}
+
+/* Action Cards */
+.action-card {
+  flex: 0 0 auto;
+  min-width: 210px;
+  padding: 15px 20px;
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  cursor: pointer;
+}
+.action-card:hover { transform: translateY(-5px); background: rgba(255,255,255,0.06); }
+.action-icon { font-size: 1.6rem; }
+.action-content h3 { font-size: 0.85rem; margin-bottom: 2px; }
+.action-content p { font-size: 0.7rem; }
+
+/* Form Control Visibility Fixes */
+.form-control { 
+  background: rgba(255, 255, 255, 0.05); border: 1px solid var(--border); 
+  border-radius: 10px; padding: 14px 18px; color: white; font-size: 0.95rem;
+  width: 100%;
+}
+.form-control option { background: #0f172a; color: white; }
+.login-form label { display: block; text-align: left; margin-bottom: 8px; font-size: 0.85rem; color: var(--text-muted); }
+
+/* Video Chat */
+.video-chat-section { margin-top: 40px; }
+.section-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 25px; }
+.status-badge { 
+  padding: 4px 12px; border-radius: 6px; font-size: 0.7rem; font-weight: 700;
+  background: rgba(16, 185, 129, 0.1); color: var(--success);
+  border: 1px solid rgba(16, 185, 129, 0.1);
+}
+
+.consultation-container {
+  display: grid;
+  grid-template-columns: 1fr 350px;
+  gap: 25px;
+  height: 520px;
+}
+
+.video-area { 
+  border-radius: 20px; overflow: hidden; background: #000; 
+  position: relative; box-shadow: 0 20px 40px rgba(0,0,0,0.4);
+}
+
+.video-placeholder { height: 100%; display: flex; align-items: center; justify-content: center; }
+.clinical-alert { font-weight: 600; color: var(--primary); letter-spacing: 0.05em; }
+
+.video-main-frame { height: 100%; position: relative; }
+.video-main-frame video { width: 100%; height: 100%; object-fit: cover; }
+
+.video-floating-controls {
+  position: absolute; bottom: 30px; left: 50%; transform: translateX(-50%);
+  display: flex; gap: 20px; padding: 12px 25px;
+  background: rgba(0,0,0,0.5); backdrop-filter: blur(15px);
+  border: 1px solid rgba(255,255,255,0.1); border-radius: 40px;
+}
+
+.ctrl-btn {
+  width: 50px; height: 50px; border-radius: 50%; border: none;
+  background: rgba(255,255,255,0.1); color: white;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1.2rem; cursor: pointer; transition: 0.3s;
+}
+.ctrl-btn:hover { background: rgba(255,255,255,0.2); transform: scale(1.1); }
+.end-call-btn { background: var(--danger) !important; }
+
+/* Chat Area Overhaul */
+.chat-area { display: flex; flex-direction: column; }
+.messages { 
+  flex: 1; overflow-y: auto; padding: 20px; 
+  display: flex; flex-direction: column; gap: 15px;
+}
+.msg { 
+  max-width: 85%; padding: 12px 16px; border-radius: 12px; font-size: 0.85rem;
+  background: rgba(255,255,255,0.05); border: 1px solid var(--border);
+}
+.msg.own { align-self: flex-end; background: var(--primary); color: white; border: none; }
+
+.chat-input { padding: 15px; display: flex; gap: 10px; border-top: 1px solid var(--border); }
+.chat-input input { 
+  flex: 1; background: rgba(255,255,255,0.03); border: 1px solid var(--border);
+  padding: 12px 18px; border-radius: 12px; color: white;
+}
+.chat-input button { 
+  background: var(--primary); color: white; border: none; 
+  padding: 0 15px; border-radius: 12px; font-size: 1.1rem; cursor: pointer;
+}
+
+/* Horizontal Card System */
+.appointment-card, .content-card, .p-item, .record-item { 
+  flex: 0 0 auto; 
+  min-width: 280px; 
+  padding: 20px; 
+}
+.status-pill { 
+  font-size: 0.65rem; font-weight: 700; padding: 4px 10px; 
+  border-radius: 4px; background: rgba(14, 165, 233, 0.1); color: var(--primary);
+}
+
+/* Premium Buttons */
+.btn-primary {
+  background: var(--primary); color: white;
+  padding: 10px 20px; border-radius: 10px; border: none;
+  font-weight: 700; font-size: 0.85rem; cursor: pointer;
+  transition: 0.3s;
+}
+.btn-primary:hover { transform: translateY(-2px); filter: brightness(1.1); }
+
+/* Login Cinematic Overlay */
+.login-screen {
+  height: 100vh; display: flex; align-items: center; justify-content: center;
+}
+
+.glass-premium {
+  background: rgba(255, 255, 255, 0.045);
+  backdrop-filter: blur(25px);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  border-radius: 28px;
+  box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5), 0 0 40px rgba(14, 165, 233, 0.05);
+  position: relative; overflow: hidden;
+  width: 420px; padding: 50px; text-align: center;
+}
+
+.logo-glow {
+  position: absolute; top: -50px; left: 50%; transform: translateX(-50%);
+  width: 200px; height: 100px; 
+  background: radial-gradient(circle, rgba(14, 165, 233, 0.2) 0%, transparent 70%);
+  filter: blur(20px);
+}
+
+.text-highlight { color: var(--primary); font-weight: 700; font-size: 0.9rem; letter-spacing: 0.05em; text-transform: uppercase; margin-bottom: 20px; }
+
+.btn-primary-highlight {
+  background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+  color: white; border: none; padding: 15px 30px; border-radius: 14px;
+  font-weight: 800; font-size: 1rem; cursor: pointer; transition: 0.4s;
+  box-shadow: 0 12px 24px -6px rgba(14, 165, 233, 0.4);
+  text-transform: uppercase; letter-spacing: 0.02em;
+}
+.btn-primary-highlight:hover { transform: translateY(-3px) scale(1.02); filter: brightness(1.2); }
+
+.login-form { display: flex; flex-direction: column; gap: 15px; }
+.role-tabs { display: flex; gap: 10px; margin: 30px 0; background: rgba(0,0,0,0.2); padding: 5px; border-radius: 12px; }
+.role-tabs button { flex: 1; padding: 10px; border-radius: 10px; border: none; background: transparent; color: var(--text-muted); cursor: pointer; }
+.role-tabs button.active { background: var(--primary); color: white; }
+
+.forgot-link { font-size: 0.8rem; color: var(--text-muted); cursor: pointer; text-align: right; margin-top: -5px; }
+.toggle-auth { font-size: 0.85rem; color: var(--primary); cursor: pointer; margin-top: 15px; }
+
+.fade-in { animation: fadeIn 0.6s cubic-bezier(0.4, 0, 0.2, 1); }
+@keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+
+@media (max-width: 1000px) {
+  .consultation-container { grid-template-columns: 1fr; height: auto; }
+  .video-area { height: 400px; }
+}

@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Doctor Dashboard - VirtualMed</title>
+    <!-- Use the existing CSS from the project -->
+    <link rel="stylesheet" href="/src/index.css">
+    <style>
+        .dashboard-container {
+            padding: 40px 10%;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+        .welcome-section {
+            margin-bottom: 40px;
+            padding: 40px;
+            border-radius: 24px;
+            background: linear-gradient(135deg, rgba(16, 185, 129, 0.1), rgba(14, 165, 233, 0.1));
+            border: 1px solid var(--glass-border);
+        }
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin-bottom: 40px;
+        }
+        .stat-card {
+            padding: 24px;
+            text-align: center;
+        }
+        .stat-value {
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--success);
+            margin-bottom: 8px;
+        }
+        .stat-label {
+            color: var(--text-muted);
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        .action-btns {
+            display: flex;
+            gap: 16px;
+            margin-top: 24px;
+        }
+        .sidebar-item-active {
+            color: var(--success) !important;
+        }
+    </style>
+</head>
+<body>
+    <nav class="top-nav glass">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <div class="logo-icon" style="background: var(--success)">VM</div>
+                <span class="logo-text">VIRTUALMED</span>
+            </div>
+            <div class="nav-links">
+                <a href="#" class="active sidebar-item-active">Patient Portal</a>
+                <a href="#">Schedule</a>
+                <a href="#">Tele-Consult</a>
+                <a href="#">E-Prescribe</a>
+            </div>
+            <div class="nav-profile">
+                <div class="profile-info">
+                    <span class="profile-name">Dr. Smith</span>
+                    <span class="profile-role">Doctor</span>
+                </div>
+                <div class="profile-avatar" style="background: linear-gradient(135deg, var(--success), var(--primary))">S</div>
+                <button onclick="window.location.href='/'" class="logout-btn">🚪</button>
+            </div>
+        </div>
+    </nav>
+
+    <main class="dashboard-container fade-in">
+        <section class="welcome-section glass">
+            <h1>Good morning, Dr. Smith!</h1>
+            <p class="text-muted" id="doctorSummary">Checking for scheduled patient appointments...</p>
+        </section>
+
+        <div class="stats-grid">
+            <div class="stat-card glass">
+                <div class="stat-value" id="totalApt">0</div>
+                <div class="stat-label">Appointments</div>
+            </div>
+            <div class="stat-card glass">
+                <div class="stat-value">100%</div>
+                <div class="stat-label">Availability</div>
+            </div>
+        </div>
+
+        <section class="glass content-card">
+            <h3>📅 Patient Appointment Ledger</h3>
+            <div class="table-responsive" style="margin-top: 20px;">
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>Patient Name</th>
+                            <th>Doctor / Specialist</th>
+                            <th>Date</th>
+                            <th>Time</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+                    <tbody id="doctorAptTable">
+                        <!-- Appointments will be injected here -->
+                    </tbody>
+                </table>
+                <div id="noAptMessageDoc" style="text-align: center; padding: 40px; display: none;">
+                    <p class="text-muted">No appointments scheduled at the moment.</p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <script>
+        const tableBody = document.getElementById('doctorAptTable');
+        const noAptMessage = document.getElementById('noAptMessageDoc');
+        const totalAptText = document.getElementById('totalApt');
+        const doctorSummary = document.getElementById('doctorSummary');
+
+        function loadDoctorData() {
+            const appointments = JSON.parse(localStorage.getItem('virtualmed_appointments')) || [];
+            
+            tableBody.innerHTML = '';
+            
+            if (appointments.length === 0) {
+                noAptMessage.style.display = 'block';
+                doctorSummary.innerText = "You have no appointments scheduled for today.";
+            } else {
+                noAptMessage.style.display = 'none';
+                doctorSummary.innerText = `You have ${appointments.length} scheduled appointments to review.`;
+                
+                appointments.forEach((apt, index) => {
+                    const tr = document.createElement('tr');
+                    tr.className = 'fade-in';
+                    tr.style.animationDelay = `${index * 0.1}s`;
+                    tr.innerHTML = `
+                        <td class="font-medium">${apt.patient}</td>
+                        <td>${apt.doctor}</td>
+                        <td>${apt.date}</td>
+                        <td>${apt.time}</td>
+                        <td>
+                            <button class="btn-outline-sm" onclick="completeApt(${index})">Complete</button>
+                        </td>
+                    `;
+                    tableBody.appendChild(tr);
+                });
+            }
+            totalAptText.innerText = appointments.length;
+        }
+
+        window.completeApt = function(index) {
+            if (confirm('Mark this appointment as completed?')) {
+                const appointments = JSON.parse(localStorage.getItem('virtualmed_appointments')) || [];
+                appointments.splice(index, 1);
+                localStorage.setItem('virtualmed_appointments', JSON.stringify(appointments));
+                loadDoctorData();
+            }
+        };
+
+        // Polling for updates every 2 seconds to simulate real-time
+        setInterval(loadDoctorData, 2000);
+        
+        // Initial load
+        loadDoctorData();
+    </script>
+</body>
+</html>

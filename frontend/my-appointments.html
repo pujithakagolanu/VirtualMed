@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Appointments - VirtualMed</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .record-item { padding: 30px; margin-bottom: 20px; display: flex; align-items: center; gap: 24px; transition: all 0.3s ease; }
+        .record-item:hover { transform: translateX(10px); background: #fdfdfd; }
+        .record-icon { font-size: 2rem; padding: 16px; background: #e0f2fe; border-radius: 12px; line-height: 1; }
+        .record-info { flex: 1; text-align: left; }
+        .record-doctor { font-size: 1.25rem; font-weight: 700; margin-bottom: 4px; color: var(--primary-blue); }
+        .record-date { color: var(--text-muted); font-size: 0.95rem; }
+    </style>
+</head>
+<body class="fade-in">
+    <nav class="navbar">
+        <a href="patient-dashboard.html" class="nav-logo">🩺 VirtualMed</a>
+        <div class="nav-links">
+            <a href="patient-dashboard.html">Dashboard</a>
+            <a href="book-appointment.html">📅 Book Appointment</a>
+            <a href="#" onclick="logout()" style="color: #ef4444;">Logout</a>
+        </div>
+    </nav>
+
+    <main class="container">
+        <h1>Your Consultation Records</h1>
+        <p class="text-muted" style="margin-bottom: 2rem;">Manage your scheduled sessions and medical history</p>
+
+        <section id="patientAptList" style="max-width: 800px; margin: 40px auto; min-height: 300px; text-align: center;">
+            <p class="text-muted" style="padding-top: 50px;">Fetching your records...</p>
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy; 2024 VirtualMed Appointment System. All Rights Reserved.</p>
+        <p style="color: #94a3b8; font-size: 0.8rem; margin-top: 0.5rem;">Safe • Secure • Professional</p>
+    </footer>
+
+    <script src="script.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const container = document.getElementById('patientAptList');
+            if (typeof fetchAppointments === 'function') fetchAppointments(container);
+        });
+    </script>
+</body>
+</html>

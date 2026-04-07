@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Doctor Portal - VirtualMed</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="fade-in">
+    <nav class="navbar">
+        <a href="doctor-dashboard.html" class="nav-logo">🩺 VirtualMed</a>
+        <div class="nav-links">
+            <a href="view-appointments.html" style="color: var(--primary-blue); font-weight: 700;">📋 Patient Appointments</a>
+            <a href="#" onclick="logout()" style="color: #ef4444;">Logout</a>
+        </div>
+    </nav>
+
+    <main class="container">
+        <section class="card" style="display: flex; align-items: center; gap: 40px; padding: 60px;">
+            <div style="width: 140px; height: 140px; border-radius: 50%; background: #e0f2fe; display: flex; align-items: center; justify-content: center; font-size: 3.5rem; font-weight: 700; color: var(--primary-blue);">🩺</div>
+            <div>
+                <h1 style="font-size: 2.5rem; margin-bottom: 0.5rem; color: var(--primary-blue);">Welcome, Dr. Smith</h1>
+                <p class="text-muted" style="max-width: 500px; font-size: 1.1rem;">Review today's appointments and manage patient health records through your clinician portal.</p>
+            </div>
+        </section>
+
+        <div class="dashboard-grid">
+            <div class="card stat-item">
+                <div class="stat-value">98%</div>
+                <div class="stat-label">Consultation Rate</div>
+            </div>
+            <div class="card stat-item">
+                <div class="stat-value">4.9/5</div>
+                <div class="stat-label">Avg Rating</div>
+            </div>
+            <div class="card stat-item">
+                <div class="stat-value">12</div>
+                <div class="stat-label">Patients Today</div>
+            </div>
+        </div>
+
+        <section class="card" style="text-align: center; margin-top: 2rem;">
+            <h3>Ready to see your patients?</h3>
+            <p class="text-muted" style="margin-bottom: 2rem;">Review the scheduled consultations for the next 24 hours.</p>
+            <a href="view-appointments.html" class="btn btn-primary" style="padding: 1rem 3rem;">View All Appointments</a>
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy; 2024 VirtualMed Appointment System. All Rights Reserved.</p>
+        <p style="color: #94a3b8; font-size: 0.8rem; margin-top: 0.5rem;">Safe • Secure • Professional</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

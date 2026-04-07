@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Patient Dashboard - VirtualMed</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="fade-in">
+    <nav class="navbar">
+        <a href="patient-dashboard.html" class="nav-logo">🩺 VirtualMed</a>
+        <div class="nav-links">
+            <a href="book-appointment.html" style="color: var(--primary-blue); font-weight: 700;">📅 Book Appointment</a>
+            <a href="my-appointments.html">📂 My Appointments</a>
+            <a href="#" onclick="logout()" style="color: #ef4444;">Logout</a>
+        </div>
+    </nav>
+
+    <main class="container">
+        <section class="card" style="display: flex; align-items: center; gap: 40px; padding: 60px;">
+            <div style="width: 140px; height: 140px; border-radius: 50%; background: #e0f2fe; display: flex; align-items: center; justify-content: center; font-size: 3.5rem; font-weight: 700; color: var(--primary-blue);">👤</div>
+            <div>
+                <h1 style="font-size: 2.5rem; margin-bottom: 0.5rem; color: var(--primary-blue);">Welcome, pujitha</h1>
+                <p class="text-muted" style="max-width: 500px; font-size: 1.1rem;">Manage your health consultations conveniently from your personal medical portal.</p>
+            </div>
+        </section>
+
+        <div class="dashboard-grid">
+            <div class="card stat-item">
+                <div class="stat-value">72</div>
+                <div class="stat-label">Avg Heart Rate</div>
+            </div>
+            <div class="card stat-item">
+                <div class="stat-value">A+</div>
+                <div class="stat-label">Blood Type</div>
+            </div>
+            <div class="card stat-item">
+                <div class="stat-value">Normal</div>
+                <div class="stat-label">BP Status</div>
+            </div>
+        </div>
+
+        <section class="card" style="text-align: center; margin-top: 2rem;">
+            <h3>Ready to see a specialist?</h3>
+            <p class="text-muted" style="margin-bottom: 2rem;">Book your video or voice consultation with our expert physicians today.</p>
+            <a href="book-appointment.html" class="btn btn-primary" style="padding: 1rem 3rem;">View Available Doctors</a>
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy; 2024 VirtualMed Appointment System. All Rights Reserved.</p>
+        <p style="color: #94a3b8; font-size: 0.8rem; margin-top: 0.5rem;">Safe • Secure • Professional</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login - VirtualMed System</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="fade-in">
+
+    <!-- Simple Navbar -->
+    <nav class="navbar">
+        <a href="index.html" class="nav-logo">🩺 VirtualMed</a>
+        <div class="nav-links">
+            <a href="register.html">Register</a>
+            <a href="about.html">About</a>
+            <a href="contact.html">Contact Us</a>
+        </div>
+    </nav>
+
+    <main class="container">
+        <div class="card" style="max-width: 450px; margin: 40px auto; text-align: center;">
+            <h1 style="color: var(--primary-blue); font-size: 2rem;">User Login</h1>
+            <p style="color: var(--text-muted); margin-bottom: 2rem;">Access your specialized portal</p>
+            
+            <form id="loginForm">
+                <div id="errorMessage" style="color: red; margin-bottom: 1rem; font-weight: 500;"></div>
+                
+                <div class="form-group" style="text-align: left;">
+                    <label>Email Address</label>
+                    <input type="email" id="email" class="form-control" placeholder="example@mail.com" required>
+                </div>
+                
+                <div class="form-group" style="text-align: left;">
+                    <label>Password</label>
+                    <input type="password" id="password" class="form-control" placeholder="••••••••" required>
+                </div>
+                
+                <div style="text-align: right; margin-bottom: 1.5rem; margin-top: -10px;">
+                    <a href="#" id="forgotPassword" style="color: var(--primary-blue); font-size: 0.85rem; text-decoration: none;">Forgot Password?</a>
+                </div>
+                
+                <button type="submit" class="btn btn-primary" style="width: 100%;">Sign In</button>
+            </form>
+            
+            <div style="margin-top: 1.5rem; color: var(--text-muted); font-size: 0.9rem;">
+                Don't have an account? <a href="register.html" style="color: var(--primary-blue); font-weight: 600; text-decoration: none;">Register here</a>
+            </div>
+            
+            <div style="margin-top: 2rem; border-top: 1px solid #eee; padding-top: 1rem; font-size: 0.8rem; line-height: 1.6;">
+                <strong>Test Credentials:</strong><br>
+                Patient: <span style="background: #eee; padding: 2px 4px;">pujitha@gmail.com</span> / <span style="background: #eee; padding: 2px 4px;">123</span><br>
+                Doctor: <span style="background: #eee; padding: 2px 4px;">doctor@gmail.com</span> / <span style="background: #eee; padding: 2px 4px;">123</span>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <p>&copy; 2024 VirtualMed Appointment System. All Rights Reserved.</p>
+        <p style="color: #94a3b8; font-size: 0.8rem; margin-top: 0.5rem;">Safe • Secure • Professional</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

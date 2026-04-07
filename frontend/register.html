@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Register - VirtualMed System</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="fade-in">
+
+    <!-- Simple Navbar -->
+    <nav class="navbar">
+        <a href="index.html" class="nav-logo">🩺 VirtualMed</a>
+        <div class="nav-links">
+            <a href="index.html">Login</a>
+            <a href="about.html">About</a>
+            <a href="contact.html">Contact Us</a>
+        </div>
+    </nav>
+
+    <main class="container">
+        <div class="card" style="max-width: 450px; margin: 40px auto; text-align: center;">
+            <h1 style="color: var(--primary-blue); font-size: 2rem;">User Registration</h1>
+            <p style="color: var(--text-muted); margin-bottom: 2rem;">Create your medical account</p>
+            
+            <form id="registerForm">
+                <div id="registerError" style="color: red; margin-bottom: 1rem; font-weight: 500;"></div>
+                
+                <div class="form-group" style="text-align: left;">
+                    <label>Full Name</label>
+                    <input type="text" id="regName" class="form-control" placeholder="pujitha" required>
+                </div>
+                
+                <div class="form-group" style="text-align: left;">
+                    <label>Email Address</label>
+                    <input type="email" id="regEmail" class="form-control" placeholder="example@mail.com" required>
+                </div>
+                
+                <div class="form-group" style="text-align: left;">
+                    <label>Account Type</label>
+                    <select id="regRole" class="form-control" required style="width: 100%; border-radius: 8px;">
+                        <option value="patient">👤 Patient</option>
+                        <option value="doctor">👨‍⚕️ Doctor</option>
+                    </select>
+                </div>
+                
+                <div class="form-group" style="text-align: left;">
+                    <label>Password</label>
+                    <input type="password" id="regPassword" class="form-control" placeholder="••••••••" required>
+                </div>
+                
+                <button type="submit" class="btn btn-primary" style="width: 100%;">Create Account</button>
+            </form>
+            
+            <div style="margin-top: 1.5rem; color: var(--text-muted); font-size: 0.9rem;">
+                Already have an account? <a href="index.html" style="color: var(--primary-blue); font-weight: 600; text-decoration: none;">Login here</a>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <p>&copy; 2024 VirtualMed Appointment System. All Rights Reserved.</p>
+        <p style="color: #94a3b8; font-size: 0.8rem; margin-top: 0.5rem;">Safe • Secure • Professional</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

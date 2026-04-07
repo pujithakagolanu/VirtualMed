@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About - VirtualMed</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .about-section { text-align: center; padding: 40px 20px; }
+        .about-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px; margin-top: 40px; text-align: left; }
+        .feature-icon { font-size: 2.5rem; margin-bottom: 15px; color: var(--primary-blue); }
+        .feature-card { padding: 30px; }
+    </style>
+</head>
+<body class="fade-in">
+    <nav class="navbar">
+        <a href="index.html" class="nav-logo">🩺 VirtualMed</a>
+        <div class="nav-links">
+            <a href="index.html">Login</a>
+            <a href="register.html">Register</a>
+            <a href="contact.html">Contact Us</a>
+        </div>
+    </nav>
+
+    <main class="container">
+        <section class="about-section card">
+            <h1 style="color: var(--primary-blue); font-size: 2.5rem; margin-bottom: 1.5rem;">Online Healthcare at Your Service</h1>
+            <p style="color: var(--text-muted); font-size: 1.1rem; max-width: 800px; margin: 0 auto; line-height: 1.6;">
+                VirtualMed provides a secure platform to bridge the gap between skilled physicians and patients across the world. Our mission is to democratize high-quality medical consultation through innovation and professional care.
+            </p>
+
+            <div class="about-grid">
+                <div class="feature-card card">
+                    <div class="feature-icon">🚀</div>
+                    <h3>Fast Booking</h3>
+                    <p class="text-muted">Schedule your appointments in real-time with zero waiting time and instant confirmation.</p>
+                </div>
+                <div class="feature-card card">
+                    <div class="feature-icon">🔒</div>
+                    <h3>Privacy Protected</h3>
+                    <p class="text-muted">All your medical data is encrypted and protected with industry-standard security protocols.</p>
+                </div>
+                <div class="feature-card card">
+                    <div class="feature-icon">👨‍⚕️</div>
+                    <h3>Top Specialists</h3>
+                    <p class="text-muted">Connect with board-certified doctors in cardiology, dermatology, dental, and general medicine.</p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy; 2024 VirtualMed Appointment System. All Rights Reserved.</p>
+        <p style="color: #94a3b8; font-size: 0.8rem; margin-top: 0.5rem;">Safe • Secure • Professional</p>
+    </footer>
+</body>
+</html>

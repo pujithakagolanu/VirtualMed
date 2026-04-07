@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Book Doctor - VirtualMed</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="fade-in">
+    <nav class="navbar">
+        <a href="patient-dashboard.html" class="nav-logo">🩺 VirtualMed</a>
+        <div class="nav-links">
+            <a href="patient-dashboard.html">Dashboard</a>
+            <a href="my-appointments.html">📂 My Appointments</a>
+            <a href="#" onclick="logout()" style="color: #ef4444;">Logout</a>
+        </div>
+    </nav>
+
+    <main class="container">
+        <section class="card" style="max-width: 600px; margin: 0 auto; text-align: center;">
+            <div style="font-size: 3rem; margin-bottom: 1rem; color: var(--primary-blue);">📅</div>
+            <h1 style="color: var(--primary-blue); font-size: 2rem;">Schedule Appointment</h1>
+            <p style="color: var(--text-muted); margin-bottom: 2rem;">Connect with our specialists today</p>
+            
+            <form id="bookingForm" style="text-align: left;">
+                <div class="form-group">
+                    <label>Patient Full Name</label>
+                    <input type="text" id="patientNameInput" class="form-control" placeholder="pujitha" required>
+                </div>
+
+                <div class="form-group">
+                    <label>Select Specialist</label>
+                    <select id="doctorSelect" class="form-control" required>
+                        <option value="">Searching for doctors...</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label>Consultation Date</label>
+                    <input type="date" id="aptDate" class="form-control" required>
+                </div>
+
+                <div class="form-group">
+                    <label>Preferred Time Slot</label>
+                    <input type="time" id="aptTime" class="form-control" required>
+                </div>
+                
+                <button type="submit" class="btn btn-primary" style="width: 100%; padding: 1rem; margin-top: 1rem;">Confirm Reservation</button>
+            </form>
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy; 2024 VirtualMed Appointment System. All Rights Reserved.</p>
+        <p style="color: #94a3b8; font-size: 0.8rem; margin-top: 0.5rem;">Safe • Secure • Professional</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
